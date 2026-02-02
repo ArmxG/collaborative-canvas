@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="toolbar">
+        <div class="tool-group">
+            <input type="color" id="colorPicker" value="#000000" title="Brush Color">
+            <div class="stroke-control">
+                <span>Size</span>
+                <input type="range" id="lineWidth" min="1" max="50" value="5">
+            </div>
+        </div>
+
+        <div class="tool-group">
+            <button id="undoBtn">Undo</button>
+            <button id="redoBtn">Redo</button>
+        </div>
+
+        <button id="clearBtn" title="Clear Board">Clear</button>
+    </div>
+
+    <div id="connection-status">Online</div>
+
+    <canvas id="canvas"></canvas>
+
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <script type="module" src="main.js"></script>
+</body>
+</html>

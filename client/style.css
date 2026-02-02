@@ -1,0 +1,172 @@
+/* --- RESET & LAYOUT --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none; /* Prevents text selection while dragging/drawing */
+}
+
+body {
+    overflow: hidden; /* Prevent scrolling */
+    background-color: #f0f0f0;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* --- CANVAS --- */
+#canvas {
+    display: block;
+    background-color: #ffffff;
+    cursor: crosshair; /* Indicates drawing mode */
+    touch-action: none; /* Prevents scrolling on touch devices */
+}
+
+/* --- FLOATING TOOLBAR --- */
+.toolbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 100; /* Ensure it stays above the drawing */
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* --- TOOLBAR GROUPS --- */
+.tool-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 16px;
+    border-right: 1px solid #ddd;
+}
+
+.tool-group:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+/* --- BUTTONS --- */
+button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #f3f4f6;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button.active {
+    background-color: #e0e7ff;
+    color: #4f46e5;
+}
+
+/* Special style for Clear button */
+#clearBtn {
+    color: #ef4444;
+}
+#clearBtn:hover {
+    background-color: #fee2e2;
+}
+
+/* --- INPUTS --- */
+/* Color Picker Styling */
+input[type="color"] {
+    -webkit-appearance: none;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: 2px solid #ddd;
+    border-radius: 50%;
+}
+
+/* Range Slider (Stroke Width) */
+.stroke-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #666;
+}
+
+input[type="range"] {
+    width: 80px;
+    cursor: pointer;
+}
+
+/* --- MULTI-USER CURSORS --- */
+/* These elements are created dynamically by JS */
+.user-cursor {
+    position: absolute;
+    pointer-events: none; /* Crucial: Allows clicks to pass through to canvas */
+    top: 0;
+    left: 0;
+    z-index: 50;
+    transition: transform 0.1s linear; /* Smooths out network jitter */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* The SVG Arrow */
+.cursor-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* The Name Tag */
+.cursor-name {
+    margin-top: 2px;
+    margin-left: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* --- CONNECTION STATUS INDICATOR --- */
+#connection-status {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    pointer-events: none;
+    opacity: 0.7;
+}
